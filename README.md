@@ -26,7 +26,7 @@ A responsive, browser-based expense tracker built with **HTML5, CSS3, and Vanill
 
 ## Live Demo
 
-[View Live Project](PASTE_YOUR_LIVE_DEMO_URL_HERE)
+(https://khadija-tariq-pro.github.io/Personal-expense-tracker/)
 
 ## Key Concepts Practised
 
