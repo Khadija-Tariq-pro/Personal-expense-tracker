@@ -1,0 +1,258 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html, body{
+    height: 100%;
+    width: 100%;
+}
+:root{
+    /* Color variables */
+    --bg-primary-color:  #2563ea;
+    --bg-secondary-color: #f5f5f5; 
+    /* Space Variables */
+    --space-2xs: 0.25rem; /* 4px */
+    --space-xs:  0.5rem;  /* 8px */
+    --space-sm:  0.75rem; /* 12px */
+    --space-md:  1rem;    /* 16px */
+    --space-lg:  1.5rem;  /* 24px */
+    --space-xl:  2rem;    /* 32px */
+    --space-2xl: 3rem;    /* 48px */
+    --space-3xl: 4rem;    /* 64px */
+}
+h1{
+    color: white;
+    text-align: center;
+    height: var(--space-2xl);
+    background-color: #2563ea;
+}
+.dashboard{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    gap: var(--space-lg);
+    padding: var(--space-xl) var(--space-md);
+}
+.count{
+    width: min(200px, 100%);
+    aspect-ratio: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    flex-direction: column;
+    background-color: whitesmoke;
+    border: 1.25px solid #2563ea;
+    border-radius: 50%;
+}
+.count p{
+    font-size: 20px;
+    font-weight: 900;
+}
+.form-section{
+    width: min(600px, 100% - 2rem);
+    margin: var(--space-xl) auto;
+    padding: var(--space-xl) var(--space-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+    background-color: var(--bg-secondary-color);
+    border-radius: var(--space-sm);
+}
+.income{
+    background-color: #d1fae5;
+}
+.expense{
+    background-color:#fee2e2;
+}
+#transaction-form{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+#transaction-form label{
+    margin-top: var(--space-md);
+}
+#transaction-form input,
+#transaction-form select{
+    width: 100%;
+    margin-top: var(--space-2xs);
+    padding: var(--space-xs);
+    border: 1px solid #ccc;
+    border-radius: var(--space-2xs);
+    background-color: white;
+    font: inherit;
+}
+#form-error{
+    margin-top: var(--space-xs);
+    color: #b91c1c;
+}
+#transaction-form button{
+    margin-top: var(--space-md);
+    padding: var(--space-sm);
+    border: none;
+    border-radius: var(--space-md);
+    background-color: var(--bg-primary-color);
+    color: var(--bg-secondary-color);
+    font: inherit;
+    cursor: pointer;
+}
+#transaction-form button:hover{
+    filter: brightness(0.9);
+}
+/* Transaction history */
+.history-section{
+    width: min(900px, 100% - 2rem);
+    margin: var(--space-xl) auto;
+    padding: var(--space-xl) var(--space-md);
+    background-color: var(--bg-secondary-color);
+    border-radius: var(--space-sm);
+}
+.history-section h2{
+    text-align: center;
+    margin-bottom: var(--space-lg);
+}
+
+/* Search, filters and sorting */
+.controls{
+    display: grid;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-lg);
+}
+.controls input,
+.controls select,
+#clear-filters{
+    width: 100%;
+    padding: var(--space-xs);
+    border: 1px solid #ccc;
+    border-radius: var(--space-2xs);
+    font: inherit;
+    background-color: white;
+}
+#clear-filters{
+    border-color: var(--bg-primary-color);
+    background-color: var(--bg-primary-color);
+    color: white;
+    cursor: pointer;
+}
+#clear-filters:hover{
+    filter: brightness(0.9);
+}
+
+/* Table */
+.table-wrapper{
+    overflow-x: auto;
+    border-radius: var(--space-xs);
+}
+.transaction-table{
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    background-color: white;
+}
+.transaction-table th,
+.transaction-table td{
+    padding: var(--space-sm);
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+.transaction-table th{
+    background-color: var(--bg-primary-color);
+    color: white;
+}
+.transaction-table tbody tr:hover{
+    background-color: #eff6ff;
+}
+.transaction-table td:last-child{
+    white-space: nowrap;
+}
+
+/* Action buttons */
+.edit-btn,
+.delete-btn{
+    padding: var(--space-2xs) var(--space-xs);
+    border: 1px solid #ccc;
+    border-radius: var(--space-2xs);
+    background-color: white;
+    cursor: pointer;
+}
+.edit-btn:hover{
+    background-color: #dbeafe;
+}
+.delete-btn:hover{
+    background-color: #fee2e2;
+}
+#empty-message{
+    padding: var(--space-md);
+    text-align: center;
+}
+
+/* Controls in one row on wider screens */
+@media (min-width: 768px){
+    .controls{
+        grid-template-rows: auto auto;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+        align-items: end;
+    }
+    #clear-filters{
+        grid-row: 2;
+    }
+}
+#transaction-form label:first-child{
+    margin-top: 0;
+}
+
+@media (min-width: 1100px){
+    .content{
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));  /* equal width */
+        align-items: stretch;                              /* equal height */
+        gap: var(--space-lg);
+        width: min(1300px, 100% - 3rem);
+        margin: var(--space-xl) auto;
+    }
+    .content > section{
+        width: 100%;
+        margin: 0;
+        margin-bottom: 2rem;
+        padding: var(--space-xl) var(--space-lg);          /* equal padding */
+    }
+
+    /* Filters in two columns, labels above fields */
+    .content .controls{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(5, auto);
+        grid-auto-flow: column;
+        column-gap: var(--space-md);
+        row-gap: var(--space-2xs);
+    }
+    .content .controls label:nth-of-type(even){
+        margin-top: var(--space-md);
+    }
+    .content .controls #clear-filters{
+        grid-column: 1 / -1;
+        grid-row: 5;
+        margin-top: var(--space-md);
+        padding: var(--space-sm);
+        border-radius: var(--space-md);
+    }
+
+    /* Fit the table inside the narrower card */
+    .content .transaction-table{
+        min-width: 0;
+    }
+    .content .transaction-table th,
+    .content .transaction-table td{
+        padding: var(--space-sm) var(--space-xs);
+    }
+}
+.count.balance-up{
+    background-color: #d1fae5;
+}
+.count.balance-down{
+    background-color: #fee2e2;
+}
